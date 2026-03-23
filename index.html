@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الأعداد المركبة - العربية السهلة</title>
+    <!-- تضمين مكتبة Tailwind CSS للتنسيق السريع والمناسب لجميع الأجهزة -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين خط نوتو نسخ عربي (حديث وواضح) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #ffffff; /* خلفية بيضاء كما هو مطلوب */
+            color: #1f2937; /* لون نص داكن وواضح */
+        }
+        
+        /* تأثيرات الحركة (الأنيميشن) */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden-screen {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- شريط الرأس المعرف بالصانع -->
+    <header class="bg-gray-50 border-b-2 border-gray-200 py-4 px-6 shadow-sm">
+        <div class="container mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 max-w-5xl">
+            <div class="font-bold text-xl text-gray-800">إعداد/ محمود صلاح</div>
+            <a href="https://www.youtube.com/egysalah" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-red-600 hover:text-red-700 transition transform hover:scale-105 font-bold text-xl bg-red-50 px-4 py-2 rounded-lg border border-red-100">
+                <!-- أيقونة يوتيوب SVG نقية -->
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>العربية السهلة</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container mx-auto px-4 py-8 max-w-5xl flex-grow">
+        
+        <!-- 1. شاشة البداية -->
+        <div id="home-screen" class="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-10 fade-in">
+            <div class="bg-indigo-50 p-8 rounded-full shadow-inner border-4 border-indigo-100 text-indigo-700">
+                <!-- أيقونة كتاب SVG -->
+                <svg class="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6">الأعداد المركبة</h1>
+                <p class="text-2xl text-gray-700 max-w-2xl mx-auto leading-relaxed">
+                    تعلم وتدرب على قواعد العدد والمعدود للأعداد من (11 إلى 19) في اللغة العربية بطريقة ممتعة وتفاعلية.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-6 w-full justify-center max-w-2xl">
+                <button onclick="showScreen('learn-screen')" class="flex-1 flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-5 rounded-2xl text-2xl font-bold transition-all shadow-lg hover:shadow-xl">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span>شرح القاعدة</span>
+                </button>
+                <button onclick="startQuiz()" class="flex-1 flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-5 rounded-2xl text-2xl font-bold transition-all shadow-lg hover:shadow-xl">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    <span>ابدأ التدريب</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. شاشة شرح القاعدة -->
+        <div id="learn-screen" class="hidden-screen fade-in">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-10 border-b-4 border-gray-100 pb-6 gap-4">
+                <h2 class="text-4xl font-extrabold text-gray-900 flex items-center gap-4">
+                    <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    قاعدة الأعداد المركبة (11 - 19)
+                </h2>
+                <button onclick="showScreen('home-screen')" class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-xl text-xl font-bold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    الرئيسية
+                </button>
+            </div>
+
+            <div class="space-y-8">
+                <!-- القاعدة الأولى -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border-2 border-emerald-100">
+                    <h3 class="text-3xl font-bold text-emerald-800 mb-6 bg-emerald-50 inline-block px-6 py-2 rounded-xl">1️⃣ العددان (11) و (12)</h3>
+                    <p class="text-2xl text-gray-800 mb-6 font-medium leading-relaxed">
+                        يوافقان المعدود في التذكير والتأنيث في الجزأين (الجزء الأول والثاني).
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-200">
+                            <span class="block text-xl text-emerald-900 font-extrabold mb-4 border-b border-emerald-200 pb-2">مع المذكر:</span>
+                            <ul class="list-disc list-inside text-gray-800 text-xl space-y-3">
+                                <li>جاء <strong class="text-emerald-700 bg-emerald-100 px-2 rounded">أحدَ عشرَ</strong> لاعبًا.</li>
+                                <li>رأيتُ <strong class="text-emerald-700 bg-emerald-100 px-2 rounded">اثني عشرَ</strong> كوكبًا.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-pink-50 p-6 rounded-2xl border border-pink-200">
+                            <span class="block text-xl text-pink-900 font-extrabold mb-4 border-b border-pink-200 pb-2">مع المؤنث:</span>
+                            <ul class="list-disc list-inside text-gray-800 text-xl space-y-3">
+                                <li>جاءت <strong class="text-pink-700 bg-pink-100 px-2 rounded">إحدى عشرةَ</strong> طالبةً.</li>
+                                <li>قرأتُ <strong class="text-pink-700 bg-pink-100 px-2 rounded">اثنتي عشرةَ</strong> قصةً.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القاعدة الثانية -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border-2 border-blue-100">
+                    <h3 class="text-3xl font-bold text-blue-800 mb-6 bg-blue-50 inline-block px-6 py-2 rounded-xl">2️⃣ الأعداد من (13) إلى (19)</h3>
+                    <p class="text-2xl text-gray-800 mb-6 font-medium leading-relaxed">
+                        الجزء الأول <strong class="text-red-600 bg-red-50 px-2 rounded">يخالف</strong> المعدود، والجزء الثاني (عشر/عشرة) <strong class="text-green-700 bg-green-50 px-2 rounded">يوافق</strong> المعدود.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-200">
+                            <span class="block text-xl text-blue-900 font-extrabold mb-4 border-b border-blue-200 pb-2">المعدود المذكر:</span>
+                            <p class="text-gray-800 text-2xl leading-loose">
+                                نجح <strong class="text-red-600">ثلاثةَ</strong> <strong class="text-green-700">عشرَ</strong> طالبًا.
+                            </p>
+                            <p class="text-lg text-gray-600 mt-2 bg-white inline-block px-3 py-1 rounded-lg">ثلاثة (مؤنث/يخالف) - عشر (مذكر/يوافق)</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-2xl border border-purple-200">
+                            <span class="block text-xl text-purple-900 font-extrabold mb-4 border-b border-purple-200 pb-2">المعدود المؤنث:</span>
+                            <p class="text-gray-800 text-2xl leading-loose">
+                                حفظتُ <strong class="text-red-600">خمسَ</strong> <strong class="text-green-700">عشرةَ</strong> سورةً.
+                            </p>
+                            <p class="text-lg text-gray-600 mt-2 bg-white inline-block px-3 py-1 rounded-lg">خمس (مذكر/يخالف) - عشرة (مؤنث/يوافق)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تنبيه مهم -->
+                <div class="bg-amber-50 p-6 rounded-2xl border-r-8 border-amber-400 shadow-sm">
+                    <p class="text-amber-900 text-2xl font-medium leading-relaxed flex items-start gap-3">
+                        <span class="text-3xl">💡</span>
+                        <span>
+                            <strong class="font-extrabold">تذكر دائمًا:</strong> المعدود بعد الأعداد المركبة يكون دائمًا (مفردًا منصوبًا) ويُعرب تمييزًا. (مثال: طالبًا، قصةً).
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center">
+                <button onclick="startQuiz()" class="flex items-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-5 rounded-2xl text-2xl font-bold transition-all shadow-xl hover:-translate-y-1">
+                    <span>فهمت القاعدة، دعنا نتدرب!</span>
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. شاشة التدريب -->
+        <div id="quiz-screen" class="hidden-screen fade-in max-w-4xl mx-auto">
+            <!-- شريط التقدم -->
+            <div class="mb-10">
+                <div class="flex justify-between items-center mb-3">
+                    <span id="progress-text" class="text-gray-600 text-xl font-bold bg-gray-100 px-4 py-1 rounded-lg">السؤال 1 من 15</span>
+                    <button onclick="showScreen('home-screen')" class="text-gray-400 hover:text-red-600 transition-colors" title="خروج">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    </button>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                    <div id="progress-bar" class="bg-indigo-600 h-4 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-8 border border-gray-200">
+                <h3 id="question-text" class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center leading-loose">
+                    <!-- السؤال يظهر هنا -->
+                </h3>
+
+                <div id="options-container" class="grid grid-cols-1 gap-5">
+                    <!-- الخيارات تظهر هنا -->
+                </div>
+            </div>
+
+            <!-- التغذية الراجعة (تظهر بعد الإجابة) -->
+            <div id="feedback-container" class="hidden">
+                <div class="flex-1">
+                    <h4 id="feedback-title" class="text-2xl font-bold mb-3"></h4>
+                    <p id="feedback-text" class="text-gray-800 text-xl leading-relaxed font-medium"></p>
+                </div>
+                <button onclick="nextQuestion()" class="mt-6 sm:mt-0 bg-gray-900 hover:bg-black text-white px-8 py-4 rounded-xl text-xl font-bold flex items-center justify-center gap-3 transition-colors w-full sm:w-auto shadow-md">
+                    <span id="next-btn-text">السؤال التالي</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. شاشة النتائج -->
+        <div id="results-screen" class="hidden-screen fade-in max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl p-12 text-center border-2 border-gray-100">
+                <div id="result-icon-container" class="mb-8 flex justify-center">
+                    <!-- أيقونة النتيجة تظهر هنا -->
+                </div>
+                <h2 class="text-5xl font-black text-gray-900 mb-6">اكتمل التدريب!</h2>
+                
+                <div class="text-7xl font-black mb-8 flex items-center justify-center gap-3 bg-gray-50 py-6 rounded-3xl mx-auto max-w-xs border border-gray-200" dir="ltr">
+                    <span id="final-score" class="text-indigo-600">0</span>
+                    <span class="text-gray-300 text-5xl">/</span>
+                    <span id="total-score" class="text-gray-600 text-5xl">15</span>
+                </div>
+                
+                <p id="result-message" class="text-3xl font-bold text-gray-800 mb-12 leading-relaxed"></p>
+
+                <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                    <button onclick="startQuiz()" class="flex-1 flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-5 rounded-2xl text-2xl font-bold transition-all shadow-lg hover:-translate-y-1">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        <span>إعادة التدريب</span>
+                    </button>
+                    <button onclick="showScreen('learn-screen')" class="flex-1 flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-indigo-700 border-2 border-indigo-200 px-8 py-5 rounded-2xl text-2xl font-bold transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        <span>مراجعة القاعدة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- الجافاسكريبت للتحكم بالمنطق -->
+    <script>
+        // --- 1. قاعدة البيانات والأسئلة (محدثة وشاملة 15 سؤالاً) ---
+        const QUIZ_QUESTIONS = [
+            {
+                question: "اشتريتُ (13) كتابًا من المعرض.",
+                options: ["ثلاثة عشر", "ثلاث عشرة", "ثلاثة عشرة"],
+                correctIndex: 0,
+                explanation: "المعدود (كتابًا) مذكر. في الأعداد من 13-19، الجزء الأول يخالف (مؤنث: ثلاثة) والجزء الثاني يوافق (مذكر: عشر)."
+            },
+            {
+                question: "في الفصل (15) طالبةً.",
+                options: ["خمسة عشر", "خمس عشرة", "خمسة عشرة"],
+                correctIndex: 1,
+                explanation: "المعدود (طالبةً) مؤنث. الجزء الأول يخالف (مذكر: خمس) والجزء الثاني يوافق (مؤنث: عشرة)."
+            },
+            {
+                question: "رأيتُ في السماء (11) كوكبًا.",
+                options: ["إحدى عشرة", "أحد عشرة", "أحد عشر"],
+                correctIndex: 2,
+                explanation: "العدد 11 يوافق المعدود في الجزأين. المعدود (كوكبًا) مذكر، إذن نستخدم (أحد عشر)."
+            },
+            {
+                question: "قرأتُ (12) قصةً في العطلة.",
+                options: ["اثنتي عشرة", "اثني عشر", "اثنتا عشرة"],
+                correctIndex: 0,
+                explanation: "العدد 12 يوافق المعدود في الجزأين. المعدود (قصةً) مؤنث، والعدد هنا مفعول به منصوب، فنقول (اثنتي عشرة)."
+            },
+            {
+                question: "نجح في الاختبار (19) طالبًا.",
+                options: ["تسع عشرة", "تسعة عشر", "تسعة عشرة"],
+                correctIndex: 1,
+                explanation: "المعدود (طالبًا) مذكر. الجزء الأول يخالف (مؤنث: تسعة) والجزء الثاني يوافق (مذكر: عشر)."
+            },
+            {
+                question: "كافأ المدير (14) فائزةً.",
+                options: ["أربعة عشر", "أربعة عشرة", "أربع عشرة"],
+                correctIndex: 2,
+                explanation: "المعدود (فائزةً) مؤنث. الجزء الأول يخالف (مذكر: أربع) والجزء الثاني يوافق (مؤنث: عشرة)."
+            },
+            {
+                question: "(صواب أم خطأ) نكتب العدد 11 مع المذكر: إحدى عشر.",
+                options: ["صواب", "خطأ"],
+                correctIndex: 1,
+                explanation: "العبارة خاطئة. العدد 11 يوافق المعدود في الجزأين، ومع المذكر نقول: (أحد عشر)."
+            },
+            {
+                question: "سلمتُ على (12) معلمًا.",
+                options: ["اثني عشر", "اثنا عشر", "اثنتي عشرة"],
+                correctIndex: 0,
+                explanation: "المعدود (معلمًا) مذكر. العدد 12 يوافق في الجزأين، ومجرور بحرف الجر (على)، فنقول (اثني عشر)."
+            },
+            {
+                question: "شارك في المسابقة (17) متسابقًا.",
+                options: ["سبعة عشر", "سبع عشرة", "سبع عشر"],
+                correctIndex: 0,
+                explanation: "المعدود (متسابقًا) مذكر. الجزء الأول يخالف (مؤنث: سبعة) والجزء الثاني يوافق (مذكر: عشر)."
+            },
+            {
+                question: "في المزرعة (16) بقرةً.",
+                options: ["ستة عشر", "ست عشرة", "ستة عشرة"],
+                correctIndex: 1,
+                explanation: "المعدود (بقرةً) مؤنث. الجزء الأول يخالف (مذكر: ست) والجزء الثاني يوافق (مؤنث: عشرة)."
+            },
+            {
+                question: "(صواب أم خطأ) الجزء الأول من العدد 15 يخالف المعدود.",
+                options: ["صواب", "خطأ"],
+                correctIndex: 0,
+                explanation: "العبارة صواب. في الأعداد المركبة من 13 إلى 19، الجزء الأول دائمًا يخالف المعدود."
+            },
+            {
+                question: "قرأ محمد (18) بحثًا.",
+                options: ["ثمانية عشرة", "ثماني عشرة", "ثمانية عشر"],
+                correctIndex: 2,
+                explanation: "المعدود (بحثًا) مذكر. الجزء الأول يخالف (مؤنث: ثمانية) والجزء الثاني يوافق (مذكر: عشر)."
+            },
+            {
+                question: "كرمت المدرسة (11) متفوقةً.",
+                options: ["أحد عشر", "إحدى عشرة", "إحدى عشر"],
+                correctIndex: 1,
+                explanation: "المعدود (متفوقةً) مؤنث. العدد 11 يوافق في الجزأين، فنقول (إحدى عشرة)."
+            },
+            {
+                question: "صعد إلى الحافلة (12) راكبًا.",
+                options: ["اثنا عشر", "اثني عشر", "اثنتا عشرة"],
+                correctIndex: 0,
+                explanation: "المعدود (راكبًا) مذكر، والعدد هنا في محل رفع فاعل، فنقول (اثنا عشر)."
+            },
+            {
+                question: "(صواب أم خطأ) المعدود بعد الأعداد المركبة يعرب تمييزًا مفردًا منصوبًا.",
+                options: ["صواب", "خطأ"],
+                correctIndex: 0,
+                explanation: "العبارة صواب. الاسم النكرة المنصوب الذي يأتي بعد الأعداد من 11 إلى 99 يُعرب تمييزًا."
+            }
+        ];
+
+        // --- 2. متغيرات الحالة ---
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let isAnswerRevealed = false;
+
+        // --- 3. دوال التنقل ---
+        function showScreen(screenId) {
+            // إخفاء جميع الشاشات
+            document.getElementById('home-screen').classList.add('hidden-screen');
+            document.getElementById('learn-screen').classList.add('hidden-screen');
+            document.getElementById('quiz-screen').classList.add('hidden-screen');
+            document.getElementById('results-screen').classList.add('hidden-screen');
+            
+            // إظهار الشاشة المطلوبة
+            document.getElementById(screenId).classList.remove('hidden-screen');
+            window.scrollTo(0, 0); // التمرير لأعلى الصفحة
+        }
+
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            isAnswerRevealed = false;
+            renderQuestion();
+            showScreen('quiz-screen');
+        }
+
+        // --- 4. أيقونات SVG ديناميكية للإجابات ---
+        const getCheckIcon = () => `<svg class="w-8 h-8 mr-auto text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+        const getCrossIcon = () => `<svg class="w-8 h-8 mr-auto text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+
+        // --- 5. دوال التدريب وعرض الأسئلة ---
+        function renderQuestion() {
+            isAnswerRevealed = false;
+            const q = QUIZ_QUESTIONS[currentQuestionIdx];
+            const progress = ((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+
+            // تحديث شريط التقدم
+            document.getElementById('progress-text').innerText = `السؤال ${currentQuestionIdx + 1} من ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // عرض نص السؤال
+            document.getElementById('question-text').innerText = q.question;
+
+            // مسح الخيارات السابقة
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            // إنشاء أزرار الخيارات
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-6 rounded-2xl text-2xl font-bold text-right transition-all duration-200 flex items-center justify-between group border-2 border-gray-200 bg-white text-gray-800 hover:bg-indigo-50 hover:border-indigo-300 shadow-sm";
+                btn.onclick = () => handleAnswer(idx);
+                
+                // إضافة الرقم والكلمة
+                btn.innerHTML = `
+                    <span class="flex items-center gap-5">
+                        <span class="w-12 h-12 rounded-full flex items-center justify-center text-xl bg-gray-100 text-gray-500 group-hover:bg-indigo-100 group-hover:text-indigo-700 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        ${opt}
+                    </span>
+                    <span id="icon-container-${idx}"></span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // إخفاء صندوق التغذية الراجعة
+            document.getElementById('feedback-container').classList.add('hidden');
+            document.getElementById('feedback-container').className = "hidden"; // Reset classes
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (isAnswerRevealed) return; // منع النقر المتعدد
+            isAnswerRevealed = true;
+
+            const q = QUIZ_QUESTIONS[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.correctIndex);
+
+            if (isCorrect) score++;
+
+            // تحديث تصميم الأزرار بناءً على الإجابة
+            const optionsContainer = document.getElementById('options-container');
+            const buttons = optionsContainer.querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true; // تعطيل النقر
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300', 'cursor-pointer');
+                
+                const iconContainer = document.getElementById(`icon-container-${idx}`);
+
+                if (idx === q.correctIndex) {
+                    // الإجابة الصحيحة دائمًا تضيء بالأخضر
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'shadow-md');
+                    btn.classList.remove('border-gray-200', 'text-gray-800');
+                    iconContainer.innerHTML = getCheckIcon();
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // الإجابة الخاطئة التي اختارها المستخدم تضيء بالأحمر
+                    btn.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    btn.classList.remove('border-gray-200', 'text-gray-800');
+                    iconContainer.innerHTML = getCrossIcon();
+                } else {
+                    // باقي الخيارات تبهت
+                    btn.classList.add('opacity-40', 'bg-gray-50');
+                }
+            });
+
+            // إظهار التغذية الراجعة
+            const feedbackContainer = document.getElementById('feedback-container');
+            const feedbackTitle = document.getElementById('feedback-title');
+            
+            if (isCorrect) {
+                feedbackContainer.className = "p-8 rounded-3xl mt-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between fade-in bg-emerald-50 border-2 border-emerald-200 shadow-inner";
+                feedbackTitle.innerHTML = "إجابة صحيحة! 🎉";
+                feedbackTitle.className = "text-3xl font-extrabold mb-3 text-emerald-800";
+            } else {
+                feedbackContainer.className = "p-8 rounded-3xl mt-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between fade-in bg-red-50 border-2 border-red-200 shadow-inner";
+                feedbackTitle.innerHTML = "إجابة خاطئة! 💡";
+                feedbackTitle.className = "text-3xl font-extrabold mb-3 text-red-800";
+            }
+
+            document.getElementById('feedback-text').innerText = q.explanation;
+            
+            const nextBtnText = (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) ? "السؤال التالي" : "عرض النتيجة";
+            document.getElementById('next-btn-text').innerText = nextBtnText;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                showResultsScreen();
+            }
+        }
+
+        // --- 6. شاشة النتائج المكتملة ---
+        function showResultsScreen() {
+            const percentage = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+            let message = "";
+            let colorClass = "";
+            let svgIcon = "";
+            
+            if (percentage >= 90) { 
+                message = "ممتاز أنت بطل في الأعداد المركبة 🏆"; 
+                colorClass = "text-emerald-600";
+                svgIcon = `<svg class="w-32 h-32 ${colorClass}" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"></path></svg>`;
+            }
+            else if (percentage >= 70) { 
+                message = "عمل رائع فهمك للقاعدة جيد جداً 🌟"; 
+                colorClass = "text-indigo-600";
+                svgIcon = `<svg class="w-32 h-32 ${colorClass}" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"></path></svg>`;
+            }
+            else if (percentage >= 50) { 
+                message = "جيد، لكنك تحتاج إلى بعض المراجعة 📚"; 
+                colorClass = "text-amber-500";
+                svgIcon = `<svg class="w-32 h-32 ${colorClass}" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path></svg>`;
+            }
+            else { 
+                message = "لا بأس، راجع القاعدة وحاول مرة أخرى 💪"; 
+                colorClass = "text-red-500";
+                svgIcon = `<svg class="w-32 h-32 ${colorClass}" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg>`;
+            }
+
+            document.getElementById('result-icon-container').innerHTML = svgIcon;
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-score').className = colorClass;
+            document.getElementById('total-score').innerText = QUIZ_QUESTIONS.length;
+            document.getElementById('result-message').innerText = message;
+
+            showScreen('results-screen');
+        }
+    </script>
+</body>
+</html>
